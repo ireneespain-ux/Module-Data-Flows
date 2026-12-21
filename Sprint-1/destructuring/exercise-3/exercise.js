@@ -6,3 +6,20 @@ let order = [
   { itemName: "Hot Coffee", quantity: 2, unitPricePence: 100 },
   { itemName: "Hash Brown", quantity: 4, unitPricePence: 40 },
 ];
+
+
+
+function printReceipt(order) {
+  let Total = 0;
+
+  console.log ("QTY  ITEM   TOTAL");
+
+  order.forEach(({ itemName, quantity, unitPricePence }) => {
+    
+    const TOTAL = ((quantity*unitPricePence)/100);
+    Total += TOTAL
+    console.log(`${quantity}   ${itemName}   ${TOTAL}`);
+  });
+  console.log(`Total: ${Total.toFixed(2)}`)
+}
+printReceipt(order);
