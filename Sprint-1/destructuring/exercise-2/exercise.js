@@ -70,3 +70,31 @@ let hogwarts = [
     occupation: "Teacher",
   },
 ];
+
+//## Task 1
+
+//- In `exercise.js` write a program that will take the `hogwarts` array as input and display the names of the people who belong to the Gryffindor house.
+//- Use object destructuring to extract the values you need out of each element in the array.
+
+function peopleofGryffindorHouse(hogwarts) {
+  const gryffindorHouse = hogwarts.filter(({house}) => house === "Gryffindor");
+  gryffindorHouse.forEach(({firstName, lastName}) => {
+  console.log(firstName,lastName);
+  });
+}
+
+peopleofGryffindorHouse(hogwarts);
+
+//Task 2
+
+//- In `exercise.js` write a program that will take the `hogwarts` array as input and display the names of teachers who have pets.
+//- Use object destructuring to extract the values you need out of each element in the array.
+
+function teacherHasAPet(hogwarts) {
+  const teacherwithPet = hogwarts.filter(({pet, occupation}) => occupation === "Teacher" && pet !== null);
+  teacherwithPet.forEach(({firstName, lastName}) => {
+    console.log(firstName,lastName);
+  })
+}
+
+teacherHasAPet(hogwarts);
